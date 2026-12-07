@@ -1,0 +1,96 @@
+---
+sidebar_icon: check
+title: Verification and Acceptance
+description: Verification approach, acceptance criteria, definition of done and change management for the Household Inventory Management System.
+---
+
+## 7.1 Verification approach
+
+Every functional requirement FR-01 … FR-13 is **verifiable**: for each
+of them at least one test scenario of the *given–when–then* form is
+constructed at the start of the sprint that implements the
+requirement. For example, for FR-06 (expiry-date control):
+
+> **Given** an item with the expiry date three days ahead and the
+> notification threshold set to three days, **when** the daily check
+> runs, **then** the item status becomes "expiring soon" and a push
+> notification is queued for the users.
+
+The non-functional requirements NFR-01 … NFR-06 are verified by the
+criteria fixed in [Non-functional
+Requirements](/non-functional-requirements):
+
+| Verification activity | Requirements |
+| --- | --- |
+| Load testing on a 10,000-record dataset | NFR-01 |
+| Recovery testing after abnormal termination | NFR-02 |
+| Usability testing with five users | NFR-03 |
+| Security audit and data storage review | NFR-04 |
+| Architecture review and test coverage report | NFR-05 |
+| Verification against the environment compatibility matrix | NFR-06 |
+
+Unit and integration tests run **in every sprint** as part of the
+definition of done; the NFR verification activities above are executed
+continuously where applicable and are completed as a hardening pass in
+the final sprint before the release.
+
+## 7.2 Definition of done
+
+A user story is considered done when:
+
+- the functionality implements the linked FR identifiers and passes
+  its *given–when–then* scenarios;
+- unit and integration tests are written and green, keeping the
+  coverage of critical modules at no less than 70 % (NFR-05);
+- the code is reviewed and merged into the main branch;
+- the increment is demonstrated at the sprint review.
+
+## 7.3 Acceptance procedure
+
+Acceptance of the product happens in two loops:
+
+1. **Sprint reviews** - after each of the four sprints the user
+   validates the demonstrated increment against the sprint goal (see
+   the [Development Plan](/development-plan)); remarks become backlog
+   items.
+2. **Final acceptance testing** - after sprint 4 the complete product
+   is accepted against this specification:
+   - every FR-01 … FR-13 mandatory requirement is checked against its
+     test scenarios (desired requirements are accepted if
+     implemented);
+   - every NFR-01 … NFR-06 requirement is checked against its
+     verification criterion;
+   - the [Traceability Matrix](/traceability) is used as the
+     acceptance checklist: a requirement is accepted only when its
+     verification method has been executed and passed.
+
+The product is considered accepted when all mandatory functional
+requirements and all non-functional requirements have passed, and no
+critical defects remain open.
+
+## 7.4 Documentation requirements
+
+The following documents accompany the product during its life cycle:
+
+| Document | Status |
+| --- | --- |
+| Technical specification (this document) | Approved baseline, change-controlled |
+| Software Requirements Specification (LR1, Ukrainian) | Historical baseline of requirements |
+| Life-cycle plan (LR2, Ukrainian) | Development plan source |
+| API documentation (OpenAPI) | Produced at the design stage, kept in the repository |
+| User guide | Written during sprint 4 |
+| Test plan and test reports | Built from this specification, updated every sprint |
+
+Documentation content follows ISO/IEC/IEEE 15289; requirements
+engineering processes follow ISO/IEC/IEEE 29148 and the life-cycle
+process model follows ISO/IEC 12207.
+
+## 7.5 Change management
+
+Changes to requirements are handled through the **product backlog**: a
+change request is recorded as a backlog item, prioritized and
+implemented in the nearest suitable sprint. The change preserves its
+link to the FR/NFR identifiers, and this specification is updated in
+the same commit as the implementation, so that the document and the
+product never diverge. Changes that affect agreed acceptance criteria
+are additionally confirmed with the customer at a sprint review.

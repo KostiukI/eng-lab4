@@ -1,0 +1,37 @@
+---
+sidebar_icon: list-checks
+title: Functional Requirements
+description: FR-01 … FR-13 - the functional requirements of the Household Inventory Management System.
+---
+
+The functional requirements are identified as **FR-01 … FR-13**, grouped by
+functional area. Priorities: **M** - mandatory, to be implemented in
+the initial version; **D** - desired, planned for the first release if
+resources allow.
+
+| Code | Requirement | Description | Priority |
+| --- | --- | --- | --- |
+| FR-01 | Inventory item accounting | The system shall allow adding, editing, archiving and deleting inventory item cards with the attributes: name, description, category, quantity and unit of measure, storage location, photo, receipt date, cost, expiry date. | M |
+| FR-02 | Storage location management | The system shall support a hierarchy of storage locations and allow assigning inventory items to specific locations. | M |
+| FR-03 | Category management | The system shall allow creating and editing item categories with configurable default attributes and default storage conditions for the category. | M |
+| FR-04 | Receipt registration | The system shall register incoming inventory items with the quantity, date, cost and source. | M |
+| FR-05 | Usage and write-off registration | The system shall register usage and write-off of inventory items with automatic stock recalculation and a mandatory write-off reason (expired, spoiled, lost, etc.). | M |
+| FR-06 | Expiry-date control | The system shall automatically compute the expiry status (fresh, expiring soon, expired) and check the threshold dates daily for all items with a limited shelf life. | M |
+| FR-07 | Storage condition control | The system shall allow defining permissible temperature and humidity ranges for a category or a storage location, record actual readings (manual input or sensor) and register storage condition violations. | D |
+| FR-08 | User notifications | The system shall send users push notifications about approaching expiry dates (per the configured threshold, e.g. three days), storage condition violations and minimum stock levels being reached. | M |
+| FR-09 | Shopping-list generation | The system shall automatically include items whose stock has fallen below the minimum threshold in the shopping list and shall allow manual additions. | M |
+| FR-10 | Search and filtering | The system shall provide search by name and description, and filtering of inventory by category, storage location, expiry status and stock level. | M |
+| FR-11 | Reports and statistics | The system shall generate reports on expense dynamics, write-off volumes by reason, inventory value by category and replenishment statistics for an arbitrary period. | D |
+| FR-12 | Shared access and audit log | The system shall support inviting system users with the "user" role (view and usage recording) and shall maintain a log of user actions. | D |
+| FR-13 | Export, import and backup | The system shall support data export and import in CSV and JSON formats, and backup creation and restoration. | D |
+
+All mandatory requirements are subject to implementation in the
+initial version; the desired ones are planned for the first release as
+resources allow.
+
+Every requirement is **verifiable**: for each of them at least one
+test scenario of the *given–when–then* form can be constructed, which
+allows this table to be used directly as the basis of the test plan -
+see [Verification and Acceptance](/acceptance). The mapping of the
+requirements to specification sections, sprints and verification
+methods is given in the [Traceability Matrix](/traceability).

@@ -1,0 +1,102 @@
+---
+sidebar_icon: package
+title: Overall Description
+description: Product perspective, functions, user characteristics, constraints, assumptions and future directions of the Household Inventory Management System.
+---
+
+## 2.1 Product perspective
+
+HIMS is a new, self-contained product. It is not a replacement for an
+existing system; instead it automates a process that is currently
+performed manually - keeping track of household belongings and
+supplies, checking expiry dates by memory and compiling shopping lists
+on paper.
+
+The system is implemented as a **client–server application**:
+
+- a **server part** exposing a REST API with JSON data format and
+  token-based authentication (OAuth 2.0 or JWT), deployable in the
+  cloud or locally;
+- an **adaptive web application** and a **mobile application** as
+  clients; a network connection is required for full operation;
+- external integration channels (notification services, storage
+  condition sensors, future price monitoring) use open protocols and
+  formats.
+
+The user interface is **English**, with the possibility of adding
+other languages.
+
+## 2.2 Product functions
+
+Within the initial version the system provides the following major
+functions:
+
+- inventory item accounting (belongings, food products, consumables)
+  with full attributes;
+- category management and a hierarchy of storage locations (e.g.
+  room → furniture → shelf);
+- stock movement registration: receipts, usage and write-offs with a
+  recorded reason;
+- automatic expiry-date control with advance notifications;
+- storage-condition control with violation warnings;
+- automatic shopping-list generation from minimum stock levels;
+- search and filtering of inventory by various criteria;
+- reports and statistics of usage and write-offs over periods;
+- user notifications via push messages;
+- shared access for household users and data export in open formats.
+
+Together these functions cover the full life of an inventory item in
+the system: from registering its receipt, through daily usage, to
+write-off or re-ordering. The functions are detailed as requirements
+in [Functional Requirements](/functional-requirements).
+
+## 2.3 User characteristics
+
+| User category | Characteristics |
+| --- | --- |
+| **System owner** | Medium level of computer literacy; regularly uses web services and mobile applications; expects a familiar graphical interface without special training. Configures notification thresholds, categories and storage locations on their own, so the settings interface must be understandable without studying documentation. Full access to the system. |
+| **System users** (household members) | Basic level of application proficiency. Their scenarios are limited to viewing stock, searching for an item and recording usage. For this category the critical property is the minimal number of actions for a routine operation and a clear interface. Limited rights (view and usage recording). |
+| **Developers and testers** | Technical users of this specification; need unambiguous, verifiable requirement statements. |
+
+## 2.4 Constraints
+
+- The system is a web application with an adaptive interface **and** a
+  mobile application; full operation requires an Internet connection.
+- The server part is deployed in the cloud or locally on hardware with
+  at least 2 CPU cores, 4 GB of RAM and 20 GB of reserved disk space.
+- Client hardware: a desktop computer with at least 4 GB of RAM and a
+  current browser; mobile devices with Android 8.0 or newer.
+- The user interface language is English.
+- External integrations (notification services, storage condition
+  sensors) use open protocols and data formats.
+
+## 2.5 Assumptions and dependencies
+
+- Users have continuous Internet access during typical usage sessions.
+- Push notification delivery depends on an external notification
+  service; the system is responsible for triggering and queueing
+  notifications, not for delivery guarantees of the external channel.
+- Storage condition sensors are **optional**: readings may be entered
+  manually, so the system is fully usable without any IoT hardware.
+- The expiry-date check depends on correct dates being recorded at
+  item receipt (FR-01, FR-04).
+
+## 2.6 Future directions
+
+The following capabilities are **out of scope** of the initial version
+and will require separate feasibility analysis and a separate
+specification, but the architecture must anticipate their addition:
+
+- **purchase and storage optimization** - purchase size
+  recommendations based on usage statistics and seasonality;
+- **automatic price collection** from selected online stores - price
+  monitoring, history and comparison;
+- **automatic online ordering** from the generated shopping list via
+  store interfaces;
+- **deeper IoT integration** - automatic temperature and humidity
+  capture without manual input;
+- **barcode scanning** for fast item registration;
+- **demand forecasting** using machine-learning methods.
+
+This split keeps the initial version simple while recording the
+product vision for stakeholders.

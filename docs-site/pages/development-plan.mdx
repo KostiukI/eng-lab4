@@ -1,0 +1,110 @@
+---
+sidebar_icon: calendar
+title: Development Plan
+description: "The Agile / Scrum life-cycle model of the Household Inventory Management System: product backlog, sprint plan and life-cycle management."
+---
+
+import sdlcWaterfall from "../assets/sdlc-waterfall.png";
+import sdlcAgile from "../assets/sdlc-agile.png";
+
+## 6.1 Selected life-cycle model
+
+For HIMS the **Agile iterative model in its Scrum concretization** is
+selected. Justification: the project is developed by a small team,
+part of the requirements will be refined from usage experience, and
+the user is interested in the earliest possible working product, which
+can be applied to real household accounting after the first sprints.
+The formal specification is preserved as a document - its traceability
+to user stories keeps the development disciplined.
+
+The classical life-cycle stages pass as follows:
+
+- **Requirements analysis** is continuous: before every sprint a
+  refinement is held - user stories from the specification are broken
+  into tasks, estimated and clarified together with the user.
+- **Design** is evolutionary: the overall client–server architecture
+  and the data model are fixed in the first sprint; screen mockups are
+  detailed only for the functions of the current sprint.
+- **Implementation** proceeds inside the sprint with a definition of
+  done: reviewed code with tests, integrated into the main branch.
+- **Testing** is not a separate stage: unit and integration tests run
+  in every sprint, and acceptance criteria are formulated directly
+  from NFR-01 … NFR-06.
+- **Deployment** happens twice: working increments are demonstrated at
+  every sprint review, and the release is published after the fourth
+  sprint.
+- **Maintenance** consists of monitoring operation, fixing defects and
+  collecting new requirements, which feed the backlog of the next
+  version.
+
+## 6.2 Product backlog
+
+The requirements of the specification are reformulated as product
+backlog user stories:
+
+- *As the Owner, I want to register inventory items with categories
+  and storage locations, so that I have an up-to-date centralized
+  record* - FR-01 … FR-05.
+- *As a System User, I want to receive push notifications ahead of
+  expiry dates, so that I manage to use the products in time* -
+  FR-06, FR-08.
+- *As a System User, I want to search and filter the inventory by
+  category and expiry status, so that I quickly find what I need* -
+  FR-10.
+- *As a System User, I want an automatically generated shopping list
+  based on minimum stock levels, so that I buy only what is running
+  out* - FR-09.
+- *As the Owner, I want reports on write-offs and expense dynamics, so
+  that I reduce household losses* - FR-11.
+
+## 6.3 Sprint plan
+
+Development is planned as **four sprints of two weeks each**:
+
+| Sprint | Sprint goal | Requirements | Sprint result (demo) |
+| --- | --- | --- | --- |
+| 1 | Basic inventory accounting | FR-01 … FR-05 | Creation, editing and archiving of item cards; categories and the storage location hierarchy; registration of receipts, usage and write-offs with reasons |
+| 2 | Expiry-date control | FR-06, FR-08, FR-10 | Daily expiry status checks; push notifications about expiring items and minimum stock; inventory search and filtering |
+| 3 | Purchases and analytics | FR-09, FR-11 | Automatic inclusion of items below the minimum threshold into the shopping list; reports on expense dynamics and write-offs by reason |
+| 4 | Storage conditions and release completion | FR-07, FR-12, FR-13 | Temperature and humidity control with violation warnings; shared access for household members; data export/import and backup |
+
+## 6.4 Managing the life cycle
+
+Life-cycle management in Scrum is implemented directly:
+
+- **sprint planning** decomposes the selected stories into estimated
+  tasks;
+- the **daily stand-up** synchronizes progress;
+- the **task board** makes the state of work visible;
+- the **burndown chart** and **team velocity** serve as monitoring
+  metrics;
+- **review** with the user and the **retrospective** turn feedback
+  into corrections for the next sprint.
+
+Requirements change control reduces to backlog management: a change
+enters the prioritized list and is implemented in the nearest suitable
+sprint, while its link to the FR/NFR identifiers preserves traceability
+to this specification.
+
+## 6.5 Waterfall vs Agile for HIMS
+
+For comparison, the same product developed under the classical
+waterfall model would pass the stages strictly sequentially: the
+specification is approved in full, the complete architecture and data
+model are designed up front, all thirteen functional requirements are
+implemented at once, and only then the product is tested and deployed.
+The useful waterfall element - the formal ISO/IEC/IEEE 29148
+specification - is retained at the input of the life cycle.
+
+| Parameter | Waterfall | Agile / Scrum |
+| --- | --- | --- |
+| Flexibility to requirement changes | Low: a change requires a formal procedure and a revision of subsequent stages | High: requirements are refined in the backlog before every sprint |
+| Time to first working result | After all stages complete | After the first sprint - a working accounting increment in two weeks |
+| Documentation | Full and formal: SRS, architecture document, test plan, acceptance reports | Minimally sufficient: this specification, user stories, task board |
+| Quality control | Concentrated in a separate testing stage at the end | Continuous: unit and integration tests in every sprint, definition of done |
+| Interaction with the user | At requirements analysis and at acceptance | Constant: increment demo at the end of every sprint, story refinement |
+| Risk management | Mismatch with expectations is discovered late | Short iterations with early feedback reduce risks |
+
+<img src={sdlcWaterfall} alt="Waterfall life-cycle model of HIMS" />
+
+<img src={sdlcAgile} alt="Agile / Scrum iterative life-cycle model of HIMS" />

@@ -1,0 +1,48 @@
+---
+sidebar_icon: scale
+title: Standards Mapping
+description: How the classical terms-of-reference sections (GOST 34.602-89) map onto the ISO/IEC/IEEE 29148 SRS structure used by this specification.
+---
+
+This specification follows the **SRS structure of ISO/IEC/IEEE
+29148:2018** - the international standard that superseded IEEE
+Std 830-1998. A classical terms-of-reference document distributes the
+same content over a different set of sections. The table below shows
+that every element of a classical terms of reference required by the
+qualification work topic is covered by this document.
+
+| Classical ТЗ section (GOST 34.602-89) | ISO/IEC/IEEE 29148 SRS clause | Where covered in this portal |
+| --- | --- | --- |
+| 1. General information | Document purpose, audience | [Introduction §1.1](/introduction) |
+| 2. Purpose and goals of the system | Purpose, Scope | [Introduction §1.1, §1.2](/introduction) |
+| 3. Characteristics of the automation object | Product perspective, User characteristics | [Overall Description §2.1, §2.3](/overall-description) |
+| 4.1 Requirements to the system as a whole | External constraints, assumptions and dependencies | [Overall Description §2.4, §2.5](/overall-description), [Non-functional Requirements](/non-functional-requirements) |
+| 4.2 Requirements to system functions | Functional requirements | [Functional Requirements FR-01 … FR-13](/functional-requirements) |
+| 4.3 Requirements to types of support (software, hardware…) | External interface requirements | [Interface Requirements](/interface-requirements) |
+| - (behavioural model, optional in ТЗ) | Use cases (informative annex of the SRS) | [Use Case Model](/use-cases) |
+| 5. Stages and work packages | Life cycle (per ISO/IEC 12207, outside SRS scope) | [Development Plan](/development-plan) |
+| 6. Control and acceptance procedure | Verification criteria and acceptance | [Verification and Acceptance](/acceptance) |
+| 8. Documentation requirements | Documentation (per ISO/IEC/IEEE 15289) | [Verification and Acceptance §7.4](/acceptance) |
+| 9. Development sources | References | [Introduction §1.4](/introduction) |
+
+Notes:
+
+- Section 7 of GOST 34.602-89 (preparation of the automation object
+  for commissioning) has no separate counterpart here: the household,
+  as the automation object, requires no preparatory works beyond the
+  deployment of the system itself, which is covered by the
+  [Development Plan](/development-plan) deployment steps.
+- The quality model used for the non-functional requirements is
+  ISO/IEC 25010; the life-cycle process model is ISO/IEC 12207; both
+  are referenced in [Introduction §1.4](/introduction).
+
+### Sources studied for the structure of this document
+
+1. *Software Requirement Specification (SRS) Format* - GeeksforGeeks,
+   the SRS section layout used as the checklist for the
+   Introduction / Overall Description / Specific Requirements
+   structure.
+2. *Стандарты и шаблоны для ТЗ на разработку ПО* - Habr, the overview
+   of GOST 34.602-89, GOST 19.201-78 and international ТЗ templates
+   used to verify that the classical terms-of-reference elements are
+   covered.

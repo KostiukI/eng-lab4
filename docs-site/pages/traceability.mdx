@@ -1,0 +1,49 @@
+---
+sidebar_icon: table
+title: Traceability Matrix
+description: Requirement-to-section, requirement-to-sprint and requirement-to-verification traceability for the Household Inventory Management System.
+---
+
+The matrix links every requirement of this specification to the
+section that details it, the sprint that implements it and the verification method. It is used as the
+acceptance checklist - see [Verification and
+Acceptance](/acceptance).
+
+## Functional requirements
+
+| Requirement | Specification section | Sprint | Verification method |
+| --- | --- | --- | --- |
+| FR-01 Inventory item accounting | [Functional Requirements](/functional-requirements) | 1 | Functional testing: item CRUD with full attributes |
+| FR-02 Storage location management | [Functional Requirements](/functional-requirements) | 1 | Functional testing: location hierarchy and item assignment |
+| FR-03 Category management | [Functional Requirements](/functional-requirements) | 1 | Functional testing: category CRUD with defaults |
+| FR-04 Receipt registration | [Functional Requirements](/functional-requirements) | 1 | Functional testing: receipt with quantity, date, cost, source |
+| FR-05 Usage and write-off registration | [Functional Requirements](/functional-requirements) | 1 | Functional testing: stock recalculation, mandatory write-off reason |
+| FR-06 Expiry-date control | [Functional Requirements](/functional-requirements) | 2 | Functional testing: status computation and daily threshold check |
+| FR-08 User notifications | [Functional Requirements](/functional-requirements) | 2 | Functional testing: push on expiry, condition violation, minimum stock |
+| FR-10 Search and filtering | [Functional Requirements](/functional-requirements) | 2 | Functional testing: search by name/description, filters by category, location, expiry status, stock |
+| FR-09 Shopping-list generation | [Functional Requirements](/functional-requirements) | 3 | Functional testing: automatic inclusion below threshold, manual additions |
+| FR-11 Reports and statistics | [Functional Requirements](/functional-requirements) | 3 | Functional testing: expense dynamics, write-offs by reason, inventory value |
+| FR-07 Storage condition control | [Functional Requirements](/functional-requirements) | 4 | Functional testing: ranges per category/location, readings, violation registration |
+| FR-12 Shared access and audit log | [Functional Requirements](/functional-requirements) | 4 | Functional testing: invitation with "user" role, action log |
+| FR-13 Export, import and backup | [Functional Requirements](/functional-requirements) | 4 | Functional testing: CSV/JSON export-import, backup and restore |
+
+## Non-functional requirements
+
+| Requirement | Quality characteristic | Verified in | Verification method |
+| --- | --- | --- | --- |
+| NFR-01 Performance efficiency | Time behaviour ≤ 1 s @ 10,000 items | Final sprint, before release | Load testing on a 10,000-record dataset |
+| NFR-02 Reliability | Recovery ≤ 5 min, daily backup | Every sprint (backup), final sprint (recovery) | Recovery testing after abnormal termination |
+| NFR-03 Usability | ≤ 5 actions / 30 s per new item | Sprints 1–2, re-run before release | Usability testing with five users |
+| NFR-04 Security | TLS, hashed passwords, optional 2FA | Final sprint | Security audit and data storage review |
+| NFR-05 Maintainability | Modular architecture, ≥ 70 % coverage | Every sprint | Architecture review and test coverage report |
+| NFR-06 Portability | Current Chrome/Firefox/Edge/Safari, Android 8+ | Final sprint | Verification against the compatibility matrix |
+
+## Coverage check
+
+- Every use case of the [Use Case Model](/use-cases) maps to at least
+  one FR identifier (actors' scenarios listed on that page).
+- Every sprint of the [Development Plan](/development-plan) covers a
+  disjoint subset of FR-01 … FR-13; together the four sprints cover
+  all thirteen functional requirements.
+- Every NFR has a verification criterion and a verification stage;
+  none is left to informal judgement.

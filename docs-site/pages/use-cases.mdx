@@ -1,0 +1,46 @@
+---
+sidebar_icon: users
+title: Use Case Model
+description: Actors, use cases and the UML use case diagram of the Household Inventory Management System.
+---
+
+import useCaseDiagram from "../assets/use-case-diagram.png";
+
+## Actors
+
+The actors of the system are:
+
+| Actor | Role |
+| --- | --- |
+| **System Owner** | The primary user with full rights: administers dictionaries, categories, storage locations and notification settings; manages items, movements and the shopping list. |
+| **System User** | A household member with limited rights: views stock, searches for items and records usage. |
+| **Scheduler** | An internal timer actor that initiates the periodic checks (daily expiry-date verification). |
+| **Storage Condition Sensor** | An external actor - the source of temperature and humidity readings. |
+| **Notification Service** | An external actor that delivers push notifications to recipients. |
+
+## Use case diagram
+
+<img src={useCaseDiagram} alt="UML use case diagram of the Household Inventory Management System" />
+
+The use cases on the left side of the diagram reflect the users' work
+with the inventory; the use cases on the right side reflect the
+automated monitoring of expiry dates and storage conditions. The
+`<<include>>` relationships show that during expiry-date control and
+storage-condition control the system sends notifications through the
+external service when needed.
+
+## Typical scenarios
+
+- The **Owner** manages inventory items, registers their movements and
+  builds the shopping list (FR-01 … FR-05, FR-09).
+- A **System User** searches for needed items, views reports and
+  statistics (FR-10, FR-11).
+- The **Scheduler** initiates the daily expiry-date check (FR-06).
+- The **Sensor** submits current storage condition readings (FR-07).
+- The **Notification Service** delivers messages to recipients
+  (FR-08).
+
+Every use case of the diagram corresponds to at least one functional
+requirement from [Functional Requirements](/functional-requirements),
+which keeps the behavioral model consistent with the specification -
+see the [Traceability Matrix](/traceability).

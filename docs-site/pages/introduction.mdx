@@ -1,0 +1,135 @@
+---
+sidebar_icon: file-text
+title: Introduction
+description: Purpose, scope, definitions, references and conventions of the technical specification for the Household Inventory Management System.
+---
+
+## 1.1 Purpose of the document
+
+This document is the **technical specification** (terms of reference)
+for the **Household Inventory Management System** (HIMS) - the software
+product developed as the qualification work of the student of group
+7.F2.26, Zaporizhzhia National University, Software Engineering
+department. It defines what the system must do, the qualities it must
+possess, the interfaces it must expose, how it will be built and how it
+will be accepted.
+
+The specification is structured according to the
+**ISO/IEC/IEEE 29148:2018** recommendation for Software Requirements
+Specifications: *Introduction → Overall Description → Specific
+Requirements*, extended with the life-cycle, acceptance and
+traceability sections of a classical terms-of-reference document. The
+intended readers are:
+
+- the **customer** (the household owner), who accepts the product
+  against this specification;
+- the **developers**, who design and implement the system from it;
+- the **testers**, who derive test scenarios and acceptance criteria
+  from it;
+- the **academic supervisor**, who reviews the qualification work.
+
+The document serves as the agreement between the customer and the
+developer: the finished product is accepted against the requirements
+stated here, and every requirement carries a unique identifier so that
+changes remain traceable throughout the life cycle.
+
+## 1.2 Scope
+
+HIMS is an information system for **personal and household inventory
+accounting**: belongings, food products and consumables. The system:
+
+- maintains **item cards** with attributes (name, description,
+  category, quantity and unit of measure, storage location, photo,
+  receipt date, cost, expiry date);
+- registers **stock movements** - receipts, usage and write-offs, each
+  write-off with a mandatory reason;
+- **automatically controls expiry dates** and notifies users before
+  items expire;
+- controls **storage conditions** (temperature and humidity ranges)
+  and registers violations;
+- generates a **shopping list** automatically from minimum stock
+  levels;
+- provides search, filtering, reports and statistics, shared household
+  access and data export/import.
+
+The problem the system solves is **waste and inefficient spending**:
+expired products, duplicate purchases of items already in stock, and
+shortages of needed items at critical moments. Centralized accounting
+with timely notifications reduces these losses, and accumulated usage
+statistics become the basis for further optimization of storage and
+purchasing.
+
+Out of scope for the initial version (see *Future directions* in the
+[Overall Description](/overall-description)): purchase recommendations
+based on statistics, automatic price monitoring in online stores,
+automatic online ordering, automatic IoT sensor data capture, barcode
+scanning and machine-learning demand forecasting.
+
+## 1.3 Definitions and acronyms
+
+| Term | Definition |
+| --- | --- |
+| HIMS | Household Inventory Management System - the software product specified by this document. |
+| TS | Technical specification / terms of reference - this document. |
+| SRS | Software Requirements Specification - a requirements document structured per ISO/IEC/IEEE 29148. |
+| FR / NFR | Functional requirement / non-functional requirement. |
+| UML | Unified Modeling Language. |
+| Use case | A way of using the system from an actor's viewpoint that yields an observable result. |
+| Actor | A role of a user or an external system interacting with the system. |
+| Inventory item | A unit of accounting in the system: a belonging, a food product or a consumable. |
+| Stock movement | An event that changes the quantity of an inventory item: receipt, usage or write-off. |
+| Write-off | Removal of an inventory item from the books with a recorded reason (expired, spoiled, lost, etc.). |
+| Minimum stock level | A threshold quantity; when stock falls to it, the item enters the shopping list. |
+| REST API | An architectural style of a program interface based on HTTP. |
+| Push notification | A message delivered to the user's device without a prior request. |
+| SDLC | Software Development Life Cycle. |
+| Scrum | An iterative Agile framework with fixed-length sprints. |
+
+## 1.4 References
+
+1. ISO/IEC/IEEE 29148:2018. *Systems and software engineering - Life
+   cycle processes - Requirements engineering.*
+2. ISO/IEC 12207:2017. *Systems and software engineering - Software
+   life cycle processes.* 3rd ed.
+3. ISO/IEC 25010:2011. *Systems and software engineering - SQuaRE -
+   System and software quality models.*
+4. IEEE Std 830-1998. *IEEE Recommended Practice for Software
+   Requirements Specifications.*
+5. ISO/IEC/IEEE 15289:2019. *Systems and software engineering -
+   Content of life-cycle information items (documentation).*
+6. OMG Unified Modeling Language (OMG UML), Version 2.5.1.
+7. Schwaber K., Sutherland J. *The Scrum Guide: The Definitive Guide
+   to Scrum*, 2020.
+8. Beck K. et al. *Manifesto for Agile Software Development*, 2001.
+9. Software Requirement Specification (SRS) Format - GeeksforGeeks.
+    https://www.geeksforgeeks.org/software-requirement-specification-srs-format/
+10. Стандарты и шаблоны для ТЗ на разработку ПО - Habr.
+    https://habr.com/ru/articles/328822/
+
+## 1.5 Conventions
+
+- Requirements are identified as **FR-xx** (functional) and
+  **NFR-xx** (non-functional). The identifiers are inherited unchanged
+  from the LR1 specification, which preserves traceability across the
+  documents.
+- Priorities: **M** - mandatory, must be implemented in the initial
+  version; **D** - desired, planned for the first release if resources
+  allow.
+- Every requirement is **verifiable**: at least one test scenario of
+  the *given–when–then* form can be constructed for it (see
+  [Verification and Acceptance](/acceptance)).
+
+## 1.6 Document overview
+
+The portal is organized as follows. The *Specification* section
+contains the specification itself: this introduction, the
+[Overall Description](/overall-description), the specific requirements
+([functional](/functional-requirements),
+[non-functional](/non-functional-requirements) and
+[interfaces](/interface-requirements)), the [Use Case
+Model](/use-cases), the [Development Plan](/development-plan) and the
+[Verification and Acceptance](/acceptance) procedure. The *Appendices*
+contain the [Traceability Matrix](/traceability), the [Standards
+Mapping](/standards-mapping) between classical terms-of-reference
+sections and the SRS structure, and an overview of the [work
+series](/works) that builds up the qualification work.

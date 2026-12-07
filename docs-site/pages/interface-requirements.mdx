@@ -1,0 +1,66 @@
+---
+sidebar_icon: plug
+title: Interface Requirements
+description: User interface, software interface (REST API) and hardware constraints of the Household Inventory Management System.
+---
+
+## 5.1 User interfaces
+
+The user interface is implemented as an **adaptive web application**
+and a **mobile application**. The main screens are:
+
+| Screen | Purpose |
+| --- | --- |
+| Inventory | List of inventory items with filters and search |
+| Item card | Full attributes of one item, including photo and expiry status |
+| Stock movement | Registration of a receipt, usage or write-off |
+| Shopping list | Auto-generated and manually extended purchase list |
+| Reports | Expense dynamics, write-offs by reason, inventory value |
+| Settings | Categories, storage locations, notification thresholds, users |
+
+The interface is English; light and dark themes are provided. Screen
+mockups are agreed with the customer separately from this document.
+
+## 5.2 Software interfaces (API)
+
+The server part exposes a **REST API** with JSON as the data format
+and **token authentication** (OAuth 2.0 or JWT). The indicative
+resource list:
+
+| Resource | Purpose |
+| --- | --- |
+| `/items` | Inventory items (list, create) |
+| `/items/{id}` | One inventory item (read, update, delete) |
+| `/items/{id}/movements` | Stock movements of an item (receipts, usage, write-offs) |
+| `/storage-places` | Hierarchy of storage locations |
+| `/categories` | Item categories with default attributes and storage conditions |
+| `/shopping-list` | The generated shopping list (auto and manual entries) |
+| `/reports` | Reports and statistics over periods |
+| `/notifications` | Notification feed and settings |
+
+For external integrations - notification services, sensors and the
+future price monitoring - separate event exchange channels
+(**webhooks**) are defined.
+
+A formal OpenAPI contract for this API will be produced at the design
+stage; the list above fixes the resource boundaries agreed in this
+specification.
+
+## 5.3 Hardware interfaces and constraints
+
+**Server part** - deployed on a machine with at least:
+
+- 2 CPU cores;
+- 4 GB of RAM;
+- 20 GB of reserved disk space.
+
+**Client equipment:**
+
+- a desktop computer with at least 4 GB of RAM and a current browser
+  (Chrome, Firefox, Edge or Safari);
+- mobile devices with Android 8.0 or newer;
+- optionally, the device camera - for the future barcode scanning
+  feature;
+- optionally, temperature and humidity sensors with Bluetooth LE or
+  Wi-Fi support; readings can also be entered manually, so no sensor
+  hardware is required for the system to operate.
